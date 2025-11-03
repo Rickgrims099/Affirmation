@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Affirmation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto; display:flex;
+           min-height:100vh; align-items:center; justify-content:center; background:#fff9f9; margin:0; }
+    .card { max-width:600px; padding:28px; border-radius:12px; box-shadow:0 6px 30px rgba(0,0,0,0.08); text-align:center; }
+    h1{ margin:0 0 10px; font-size:20px;}
+    p{ margin:0; font-size:18px; color:#333; }
+    small{ display:block; margin-top:10px; color:#777;}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>For my princess 💌</h1>
+    <p id="text">Loading…</p>
+    <small id="ts"></small>
+  </div>
+
+  <script>
+    async function loadAffirmation(){
+      try {
+        const res = await fetch('/api/affirmation'); // or full URL: https://your-app.vercel.app/api/affirmation
+        const js = await res.json();
+        document.getElementById('text').textContent = js.affirmation;
+        document.getElementById('ts').textContent = new Date(js.ts).toLocaleString();
+      } catch (e) {
+        document.getElementById('text').textContent = "You're wondrous — server seems to be sleeping.";
+      }
+    }
+    loadAffirmation();
+  </script>
+</body>
+</html>
